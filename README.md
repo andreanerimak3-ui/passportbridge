@@ -17,3 +17,7 @@ Not a regulatory compliance validator. No live URL scanning or continuous monito
 ## Feedback
 
 [Express interest in a monitoring pilot or report a bug](https://github.com/andreanerimak3-ui/passportbridge/issues). Issues are public; do not share confidential information.
+
+## License
+
+The public Scanner in this repository is licensed under MIT (see LICENSE). Future PassportBridge Cloud services and backend code are outside this repository and are not licensed by this grant.
