@@ -11,8 +11,8 @@ const tests={
  'changed capacity':()=>assert.notEqual(canonical(base),canonical({...base,capacity:51})),
  'removed field':()=>assert.notEqual(canonical(base),canonical({id:'demo',type:'Battery',name:'Synthetic battery'})),
  'size limit':()=>assert.deepEqual(inspect(' '.repeat(131073)).issues,['body_limit']),
- 'JSON-LD array type flagged':()=>assert.ok(inspect(JSON.stringify({'@id':'demo','@type':['Battery'],name:'Demo'})).issues.includes('heuristic_missing:type')),
- 'duplicate key silently collapsed':()=>assert.equal(inspect('{"id":"a","id":"b"}').canonical,canonical({id:'b'}))
+ 'JSON-LD array type accepted':()=>assert.deepEqual(inspect(JSON.stringify({'@id':'demo','@type':['Battery'],name:'Demo'})).issues,[]),
+ 'duplicate key rejected':()=>assert.deepEqual(inspect('{"id":"a","id":"b"}').issues,['duplicate_key'])
 };
 for(const [name,test] of Object.entries(tests)){test();console.log('PASS '+name)}
 console.log(Object.keys(tests).length+' assertions passed');
