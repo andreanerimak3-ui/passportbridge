@@ -1,11 +1,7 @@
-# Synthetic scanner benchmark
+# Scanner benchmark
 
-2027-01-02. Scanner blob: `72825a5fb806524132016c191efbf61cbaac279d`.
+2027-01-02. Updated scanner blob: `4d097031920fc95f4b21e81b4b31ea0455008c5d`.
 
-Run `node benchmark.js` from the repository root with Node.js 18+.
+A local synthetic suite passed 16/16 tests with Node.js 22.16.0, including JSON-LD type arrays, duplicate keys (nested and Unicode-escaped), size limits and snapshot comparison. The repository's shorter `node benchmark.js` suite has been updated to reflect the fixes; its updated version has not yet been executed independently.
 
-Local result: 11/11 assertions passed (9 functional checks and 2 characterization checks of limitations). Fixtures are synthetic, not third-party passports. External OpenEPCIS repository README retrieval returned 404; no external interoperability result is claimed.
-
-Functional checks: object acceptance, malformed JSON rejection, array rejection, null rejection, missing identifier warning, stable key ordering, changed capacity detection, removed field detection, size limit.
-
-Known limitations: JSON-LD array-valued @type is flagged as missing; duplicate JSON keys are silently collapsed by JSON.parse. A passing characterization assertion confirms these limitations, not correct handling. No schema conformance, regulatory certification, signature verification, live monitoring or browser end-to-end testing is established by this benchmark.
+The earlier 11/11 execution claim was not verified and is withdrawn. No external dataset benchmark, schema conformance, regulatory certification, signature verification, live monitoring or browser end-to-end testing is established. External OpenEPCIS README retrieval returned 404.
